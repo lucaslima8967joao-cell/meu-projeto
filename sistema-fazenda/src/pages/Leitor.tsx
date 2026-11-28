@@ -50,7 +50,15 @@ export default function Leitor() {
 
   function ler(e?: React.FormEvent) {
     e?.preventDefault()
-    const c = normalizar(codigo); setCodigo(''); setOk('')
+    lerCodigo(codigo)
+  }
+  // a conexão por cabo/Bluetooth (porta serial) chama sempre a versão mais nova de lerCodigo
+  const lerAtual = useRef<(t: string) => void>(() => {})
+  useEffect(() => { lerAtual.current = lerCodigo })
+  const serial = useSerial(t => lerAtual.current(t))
+
+  function lerCodigo(texto: string) {
+    const c = normalizar(texto); setCodigo(''); setOk('')
     if (!c) return focar()
     const { animal, candidatos } = procurar(animais, c)
     const repetido = sessao.some(l => (animal && l.animal?.id === animal.id) || l.codigo === c)
@@ -138,6 +146,7 @@ export default function Leitor() {
           </label>
           <button>Ler</button>
         </form>
+        <BarraSerial s={serial} />
         {ok && <p className="ok">{ok}</p>}
         {modo === 'manejo' && acao === 'Troca de pasto' && !extra.destino && <p className="aviso">Escolha o pasto de destino antes de ler.</p>}
         {cartaoAtual}
@@ -156,6 +165,14 @@ export default function Leitor() {
             <li>Abra esta tela. Cada brinco lido aparece aqui sozinho. Se o número não aparecer, toque na caixa “Aguardando leitura…” uma vez.</li>
           </ol>
           <p><small>Com o bastão pareado como teclado, o teclado da tela do iPhone some — é normal. Funciona sem internet.</small></p>
+        </details>
+        <details className="cartao"><summary>Allflex RS420 (e outros bastões com cabo)</summary>
+          <ol>
+            <li><b>No computador (Chrome ou Edge):</b> ligue o cabo USB/serial do bastão no PC, ou pareie o bastão pelo Bluetooth do Windows. Toque em <b>🔌 Conectar bastão</b> acima e escolha a porta (COM) do bastão. Cada brinco lido aparece aqui sozinho.</li>
+            <li><b>No celular:</b> no menu do bastão, procure em Bluetooth o modo <b>HID</b> (teclado). Se tiver, pareie no celular e use a caixa “Aguardando leitura…”.</li>
+            <li><b>Sem nada conectado:</b> leia os animais no curral (o bastão guarda na memória — luz <i>STORED</i>), depois passe a memória para o computador pelo cabo e use a aba <b>Arquivo do bastão</b>.</li>
+          </ol>
+          <p><small>Se os números não aparecerem pela porta, troque a velocidade (padrão do RS420: 9600).</small></p>
         </details>
       </>}
     </>
@@ -200,4 +217,69 @@ function ArquivoBastao({ animais }: { animais: Animal[] }) {
       {ok && <p className="ok">{ok}</p>}
     </section>
   )
+}
+
+/* ---------- Conexão direta com o bastão pela porta serial (cabo USB ou Bluetooth do PC) ---------- */
+type PortaSerial = { open(o: { baudRate: number }): Promise<void>; close(): Promise<void>; readable: ReadableStream<Uint8Array> | null }
+type EstadoSerial = { suportado: boolean; conectado: boolean; erro: string; ultimo: string; velocidade: number; setVelocidade(v: number): void; conectar(): void; desconectar(): void }
+
+/** Tira o número do brinco de uma linha do bastão ("982 000123456789", "LA 982000123456789 …" etc.). */
+export function codigoDaLinha(linha: string): string {
+  const iso = linha.match(/(\d{3})[\s_.-]?(\d{12})(?!\d)/)
+  if (iso) return iso[1] + iso[2]
+  const longo = linha.match(/\d{8,16}/)
+  return longo ? longo[0] : normalizar(linha)
+}
+
+function useSerial(aoLer: (codigo: string) => void): EstadoSerial {
+  const nav = navigator as Navigator & { serial?: { requestPort(): Promise<PortaSerial> } }
+  const [conectado, setConectado] = useState(false), [erro, setErro] = useState(''), [ultimo, setUltimo] = useState('')
+  const [velocidade, setVelocidade] = useState(() => { try { return Number(localStorage.getItem('bastao-velocidade')) || 9600 } catch { return 9600 } })
+  const porta = useRef<PortaSerial | null>(null), leitor = useRef<ReadableStreamDefaultReader<Uint8Array> | null>(null)
+  const aoLerRef = useRef(aoLer); useEffect(() => { aoLerRef.current = aoLer })
+
+  async function desconectar() {
+    try { await leitor.current?.cancel() } catch { /* já fechado */ }
+    try { await porta.current?.close() } catch { /* já fechada */ }
+    leitor.current = null; porta.current = null; setConectado(false)
+  }
+  async function conectar() {
+    setErro('')
+    try {
+      const p = await nav.serial!.requestPort()
+      await p.open({ baudRate: velocidade })
+      try { localStorage.setItem('bastao-velocidade', String(velocidade)) } catch { /* sem armazenamento */ }
+      porta.current = p; setConectado(true)
+      const dec = new TextDecoder(); let buf = ''
+      while (p.readable && porta.current === p) {
+        const r = p.readable.getReader(); leitor.current = r
+        try {
+          for (;;) {
+            const { value, done } = await r.read(); if (done) break
+            buf += dec.decode(value, { stream: true })
+            const partes = buf.split(/[\r\n]+/); buf = partes.pop() ?? ''
+            for (const l of partes) { const c = codigoDaLinha(l); if (c.length >= 4) { setUltimo(c); aoLerRef.current(c) } }
+            if (buf.length > 200) buf = ''
+          }
+        } finally { r.releaseLock() }
+      }
+    } catch (e) {
+      const m = (e as Error).message || String(e)
+      if (!/No port selected|cancel/i.test(m)) setErro('Não conectou: ' + m + '. Confira se o bastão está ligado e se a porta não está aberta em outro programa.')
+      await desconectar()
+    }
+  }
+  useEffect(() => () => { desconectar() }, [])
+  return { suportado: !!nav.serial, conectado, erro, ultimo, velocidade, setVelocidade, conectar, desconectar }
+}
+
+function BarraSerial({ s }: { s: EstadoSerial }) {
+  if (!s.suportado) return null
+  return <div className="cartao filtros">
+    {s.conectado
+      ? <><b className="ok">🔌 Bastão conectado</b>{s.ultimo && <small>último: {s.ultimo}</small>}<button className="sec" onClick={s.desconectar}>Desconectar</button></>
+      : <><button onClick={s.conectar}>🔌 Conectar bastão (cabo ou Bluetooth do PC)</button>
+        <label>Velocidade <select value={s.velocidade} onChange={e => s.setVelocidade(Number(e.target.value))}>{[9600, 19200, 38400, 57600, 115200].map(v => <option key={v}>{v}</option>)}</select></label></>}
+    {s.erro && <p className="erro">{s.erro}</p>}
+  </div>
 }
