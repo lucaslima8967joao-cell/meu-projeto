@@ -158,21 +158,23 @@ export default function Leitor() {
           <section className="cartao"><h2>Faltam ler: {faltam.length} de {esperados.length}</h2>{faltam.length ? <p>{faltam.map(nomeA).join(' · ')}</p> : <p className="ok">Todos lidos ✔</p>}</section>
           <section className="cartao"><h2>Lidos fora do grupo: {foraDoGrupo.length}</h2>{foraDoGrupo.length ? <p>{foraDoGrupo.map(l => l.animal ? nomeA(l.animal) : l.codigo).join(' · ')}</p> : <p className="vazio">Nenhum.</p>}</section>
         </div>}
-        <details className="cartao"><summary>Como ligar o bastão no celular</summary>
+        <details className="cartao"><summary>Allflex RS420 pelo Bluetooth do computador</summary>
           <ol>
-            <li>No bastão, coloque a comunicação Bluetooth no modo <b>teclado / HID</b> (no manual aparece como “HID”, “Keyboard” ou “Teclado”).</li>
-            <li>No celular: Ajustes → Bluetooth → toque no bastão para parear.</li>
-            <li>Abra esta tela. Cada brinco lido aparece aqui sozinho. Se o número não aparecer, toque na caixa “Aguardando leitura…” uma vez.</li>
+            <li><b>No bastão</b>, menu <i>Bluetooth settings</i>: <b>On/Off</b> marcado, <b>iPhone Discoverable</b> desmarcado. Não precisa mexer em <i>Select device</i>. <b>Authentication</b> pode ficar marcado.</li>
+            <li><b>No Windows:</b> Configurações → Bluetooth e dispositivos → Adicionar dispositivo → Bluetooth → escolha o RS420. Se pedir PIN, tente <b>0000</b> ou <b>1234</b>. Se nenhum funcionar, desmarque <i>Authentication</i> no bastão e pareie de novo.</li>
+            <li>Abra esta tela no <b>Chrome ou Edge</b>, toque em <b>🔌 Conectar bastão</b> e escolha a porta (COM) do bastão. Se aparecerem duas, tente a primeira e, se não vier número, a outra.</li>
+            <li>Leia um brinco: o número aparece aqui sozinho.</li>
           </ol>
-          <p><small>Com o bastão pareado como teclado, o teclado da tela do iPhone some — é normal. Funciona sem internet.</small></p>
+          <p><small>Também funciona pelo cabo USB/serial do bastão: ligue no PC e escolha a porta do mesmo jeito. Se os números não aparecerem, troque a velocidade (padrão do RS420: 9600).</small></p>
         </details>
-        <details className="cartao"><summary>Allflex RS420 (e outros bastões com cabo)</summary>
+        <details className="cartao"><summary>Usando no celular</summary>
+          <p>O RS420 não conecta direto no sistema pelo celular. A opção <i>iPhone Discoverable</i> serve só para os aplicativos da Allflex.</p>
           <ol>
-            <li><b>No computador (Chrome ou Edge):</b> ligue o cabo USB/serial do bastão no PC, ou pareie o bastão pelo Bluetooth do Windows. Toque em <b>🔌 Conectar bastão</b> acima e escolha a porta (COM) do bastão. Cada brinco lido aparece aqui sozinho.</li>
-            <li><b>No celular:</b> no menu do bastão, procure em Bluetooth o modo <b>HID</b> (teclado). Se tiver, pareie no celular e use a caixa “Aguardando leitura…”.</li>
-            <li><b>Sem nada conectado:</b> leia os animais no curral (o bastão guarda na memória — luz <i>STORED</i>), depois passe a memória para o computador pelo cabo e use a aba <b>Arquivo do bastão</b>.</li>
+            <li>Leia os animais no curral: o bastão guarda na memória (luz <i>STORED</i>).</li>
+            <li>Depois, no computador, passe a memória do bastão para um arquivo e use a aba <b>Arquivo do bastão</b>.</li>
+            <li>Ou digite o número na caixa “Aguardando leitura…”.</li>
           </ol>
-          <p><small>Se os números não aparecerem pela porta, troque a velocidade (padrão do RS420: 9600).</small></p>
+          <p><small>Bastões de outras marcas com modo Bluetooth <b>HID / teclado</b> funcionam direto no celular: pareie em Ajustes → Bluetooth e os números caem na caixa “Aguardando leitura…”.</small></p>
         </details>
       </>}
     </>
