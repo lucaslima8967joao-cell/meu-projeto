@@ -158,6 +158,16 @@ export default function Leitor() {
           <section className="cartao"><h2>Faltam ler: {faltam.length} de {esperados.length}</h2>{faltam.length ? <p>{faltam.map(nomeA).join(' · ')}</p> : <p className="ok">Todos lidos ✔</p>}</section>
           <section className="cartao"><h2>Lidos fora do grupo: {foraDoGrupo.length}</h2>{foraDoGrupo.length ? <p>{foraDoGrupo.map(l => l.animal ? nomeA(l.animal) : l.codigo).join(' · ')}</p> : <p className="vazio">Nenhum.</p>}</section>
         </div>}
+        <details className="cartao" open><summary>Allflex RS420 no celular Android</summary>
+          <ol>
+            <li><b>No bastão</b>, menu <i>Bluetooth settings</i>: <b>On/Off</b> marcado e <b>iPhone Discoverable</b> desmarcado.</li>
+            <li><b>No celular:</b> Configurações → Conexões → Bluetooth → toque em <b>RS420</b> (ou Allflex) para parear. Se pedir senha, digite <b>0000</b> (ou <b>1234</b>).</li>
+            <li>Abra o sistema no <b>Google Chrome</b> (atualizado), nesta tela.</li>
+            <li>Toque em <b>🔌 Conectar bastão</b> e escolha o RS420 na lista.</li>
+            <li>Leia um brinco: o número aparece aqui sozinho.</li>
+          </ol>
+          <p><small>Se o botão 🔌 não aparecer, atualize o Chrome na Play Store. No <b>iPhone</b> o RS420 não conecta direto no sistema (a opção <i>iPhone Discoverable</i> é só para os aplicativos da Allflex): digite o número ou passe a memória do bastão pelo computador na aba <b>Arquivo do bastão</b>.</small></p>
+        </details>
         <details className="cartao"><summary>Allflex RS420 pelo Bluetooth do computador</summary>
           <ol>
             <li><b>No bastão</b>, menu <i>Bluetooth settings</i>: <b>On/Off</b> marcado, <b>iPhone Discoverable</b> desmarcado. Não precisa mexer em <i>Select device</i>. <b>Authentication</b> pode ficar marcado.</li>
@@ -166,15 +176,6 @@ export default function Leitor() {
             <li>Leia um brinco: o número aparece aqui sozinho.</li>
           </ol>
           <p><small>Também funciona pelo cabo USB/serial do bastão: ligue no PC e escolha a porta do mesmo jeito. Se os números não aparecerem, troque a velocidade (padrão do RS420: 9600).</small></p>
-        </details>
-        <details className="cartao"><summary>Usando no celular</summary>
-          <p>O RS420 não conecta direto no sistema pelo celular. A opção <i>iPhone Discoverable</i> serve só para os aplicativos da Allflex.</p>
-          <ol>
-            <li>Leia os animais no curral: o bastão guarda na memória (luz <i>STORED</i>).</li>
-            <li>Depois, no computador, passe a memória do bastão para um arquivo e use a aba <b>Arquivo do bastão</b>.</li>
-            <li>Ou digite o número na caixa “Aguardando leitura…”.</li>
-          </ol>
-          <p><small>Bastões de outras marcas com modo Bluetooth <b>HID / teclado</b> funcionam direto no celular: pareie em Ajustes → Bluetooth e os números caem na caixa “Aguardando leitura…”.</small></p>
         </details>
       </>}
     </>
@@ -276,11 +277,11 @@ function useSerial(aoLer: (codigo: string) => void): EstadoSerial {
 }
 
 function BarraSerial({ s }: { s: EstadoSerial }) {
-  if (!s.suportado) return null
+  if (!s.suportado) return <p className="aviso"><small>Este navegador não conecta direto no bastão. No celular Android, abra o sistema no <b>Google Chrome</b>. No iPhone não funciona: digite o número ou use a aba <b>Arquivo do bastão</b>.</small></p>
   return <div className="cartao filtros">
     {s.conectado
       ? <><b className="ok">🔌 Bastão conectado</b>{s.ultimo && <small>último: {s.ultimo}</small>}<button className="sec" onClick={s.desconectar}>Desconectar</button></>
-      : <><button onClick={s.conectar}>🔌 Conectar bastão (cabo ou Bluetooth do PC)</button>
+      : <><button onClick={s.conectar}>🔌 Conectar bastão</button>
         <label>Velocidade <select value={s.velocidade} onChange={e => s.setVelocidade(Number(e.target.value))}>{[9600, 19200, 38400, 57600, 115200].map(v => <option key={v}>{v}</option>)}</select></label></>}
     {s.erro && <p className="erro">{s.erro}</p>}
   </div>
