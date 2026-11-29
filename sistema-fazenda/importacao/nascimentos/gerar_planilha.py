@@ -2,7 +2,7 @@
 import collections, openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 L=[l.rstrip('\n').split('|') for l in open('transcricao_2026.txt') if l.strip() and not l.startswith('#')]
-mes={'07':'Julho','08':'Agosto','09':'Setembro','10':'Outubro'}
+mes={'07':'Julho','08':'Agosto','09':'Setembro','10':'Outubro','??':'Não anotado'}
 nums=[int(r[0]) for r in L]
 assert len(nums)==len(set(nums)), 'animal repetido'
 print('linhas',len(L),'de',min(nums),'a',max(nums),'faltando',sorted(set(range(min(nums),max(nums)+1))-set(nums)))
@@ -30,7 +30,7 @@ for col,w in zip('ABCDEFG',[9,10,8,11,13,40,50]): ws.column_dimensions[col].widt
 ws.freeze_panes='A2'; ws.auto_filter.ref=ws.dimensions
 r=wb.create_sheet('Resumo'); r.append(['Mês','Machos','Fêmeas','Total'])
 c=collections.Counter((x[3],x[2]) for x in L)
-for k in ['07','08','09','10']: r.append([mes[k],c[(k,'M')],c[(k,'F')],c[(k,'M')]+c[(k,'F')]]); print(mes[k],c[(k,'M')],c[(k,'F')])
+for k in ['07','08','09','10','??']: r.append([mes[k],c[(k,'M')],c[(k,'F')],c[(k,'M')]+c[(k,'F')]]); print(mes[k],c[(k,'M')],c[(k,'F')])
 r.append(['TOTAL',sum(x[2]=='M' for x in L),sum(x[2]=='F' for x in L),len(L)])
 for cc in r[1]+r[r.max_row]: cc.font=Font(bold=True)
 d=wb.create_sheet('Para conferir'); d.append(['Animal','Mãe','Sexo','Mês','O que conferir'])

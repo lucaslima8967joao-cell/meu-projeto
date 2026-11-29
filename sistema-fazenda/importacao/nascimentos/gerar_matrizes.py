@@ -3,7 +3,7 @@ import collections, re, openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.page import PageMargins
 L=[l.rstrip('\n').split('|') for l in open('transcricao_2026.txt') if l.strip() and not l.startswith('#')]
-MES={'07':'Julho/2026','08':'Agosto/2026','09':'Setembro/2026','10':'Outubro/2026'}
+MES={'07':'Julho/2026','08':'Agosto/2026','09':'Setembro/2026','10':'Outubro/2026','??':'Mês não anotado'}
 cont=collections.Counter(r[1] for r in L if r[1])
 def dia(o):
   x=re.search(r'data anotada (\d\d/\d\d)',o); return x.group(1)+'/2026' if x else ''
@@ -49,6 +49,8 @@ for k,v in MES.items():
   g=[x for x in L if x[3]==k]; ns=[int(x[0]) for x in g]
   r.append([v,sum(x[2]=='M' for x in g),sum(x[2]=='F' for x in g),len(g),f'{min(ns)} a {max(ns)}'])
 r.append(['TOTAL',sum(x[2]=='M' for x in L),sum(x[2]=='F' for x in L),len(L),f'{min(int(x[0]) for x in L)} a {max(int(x[0]) for x in L)}'])
+ns=sorted(int(x[0]) for x in L); falta=[n for n in range(ns[0],ns[-1]+1) if n not in set(ns)]
+r.append(['Brincos sem folha (não recebidos)', (f'{falta[0]} a {falta[-1]} ({len(falta)})' if falta else 'nenhum')])
 r.append([]); r.append(['Matrizes diferentes',len(cont)]); r.append(['Matrizes que aparecem em 2 bezerros',sum(1 for v in cont.values() if v>1)])
 r.append(['Bezerros sem número de mãe',sum(1 for x in L if not x[1])])
 r.append([]); r.append(['Amarelo = matriz aparece em 2 bezerros (pode ser gêmeo, número repetido ou erro).'])
