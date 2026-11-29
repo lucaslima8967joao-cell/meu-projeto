@@ -833,7 +833,7 @@
 8798|1993|M|??|NE
 8799|6314|M|??|NE; mãe riscada e reescrita 6314
 8800|6276|M|??|NE
-8801|1659|M|??|NE; anotado "64 CB"
+8801|1659|M|??|NE; anotado "64 CB" (64 cabeças)
 8802|1794|F|??|NE
 8803|6537|F|??|NE
 8804|1993|F|??|NE
@@ -847,7 +847,7 @@
 8812|2209|M|??|NE
 8813|6605|F|??|NE
 # Folha 8814-8859 (preenchida até 8827; mês não anotado)
-8814|1617|F|??|NE; anotado "77 CB"
+8814|1617|F|??|NE; anotado "77 CB" (77 cabeças)
 8815|6023|M|??|NE
 8816|1784|F|??|NE
 8817|1779|M|??|?NE; mãe pouco legível (1779 ou 1719?)
