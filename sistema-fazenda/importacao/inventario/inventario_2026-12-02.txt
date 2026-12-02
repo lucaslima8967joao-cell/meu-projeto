@@ -25,7 +25,7 @@ Farmácia | Catosal B12 (Elanco) 100 mL | ? | frasco | grupo: vitaminas e fortif
 Farmácia | Monovin B12 (Bravet) 20 mL | ? | frasco | grupo: vitaminas e fortificantes
 Farmácia | Monovin K (vitamina K, Bravet) 20 mL | ? | frasco | grupo: vitaminas e fortificantes
 Farmácia | Cobalzan (Bravet) 100 mL | ? | frasco | grupo: vitaminas e fortificantes
-Farmácia | Fortgal Plus 50 mL | ? | frasco | grupo: vitaminas e fortificantes (confirmar bula)
+Farmácia | Fortgal Plus (Agener União) 50 mL | ? | frasco | grupo: antibióticos (antimicrobiano + anti-inflamatório) - corrigido pela 2ª foto
 Farmácia | Óleo Canforado (UCB) 20 mL | ? | frasco | grupo: vitaminas e fortificantes / estimulante
 Farmácia | Sincrogest (progesterona, Ourofino) 50 mL | ? | frasco | grupo: reprodução/IATF
 Farmácia | E.C.P. (cipionato de estradiol, Zoetis) | ? | frasco | grupo: reprodução/IATF
@@ -40,3 +40,23 @@ Farmácia | Blo-trol (Zoetis) 150 mL | ? | frasco | grupo: digestivo (timpanismo
 Farmácia | Verrutrat (clorobutanol, UCB) 20 mL | ? | frasco | grupo: outros (verruga)
 Farmácia | Composto Específico P. Esser | ? | frasco | grupo: outros (confirmar bula - desenho de escorpião)
 Farmácia | CB-30 TA (desinfetante, Ourofino) 1 L | ? | frasco | grupo: limpeza/desinfecção - fora da prateleira de remédios
+Farmácia | Gonadiol (benzoato de estradiol, Zoetis) 100 mL | ? | frasco | grupo: reprodução/IATF
+Farmácia | Thion C (fenthion 15%, pour-on, Agener União) | ? | frasco | grupo: vermífugos/antiparasitários (berne e bicheira)
+Farmácia | Tristezina (diminazeno + fenazona, UCB) 20 mL | ? | frasco | grupo: tristeza parasitária
+Farmácia | Borgal (sulfadoxina + trimetoprima, MSD) 50 mL | ? | frasco | grupo: antibióticos
+Farmácia | Corta Curso (doxiciclina + benzetimida, Agener União) | ? | frasco | grupo: antibióticos (diarreia)
+Farmácia | Terracam Plus (oxitetraciclina + piroxicam, Agener União) 50 mL | ? | frasco | grupo: antibióticos (com anti-inflamatório)
+Farmácia | Banamine (flunixina meglumina, MSD) 50 mL | ? | frasco | grupo: anti-inflamatório/analgésico
+Farmácia | Ferrodex (ferro injetável) 50 mL | ? | frasco | grupo: vitaminas, ferro e fígado
+Farmácia | LiverTon (antitóxico, Vaxxinova) 100 mL | ? | frasco | grupo: vitaminas, ferro e fígado
+Farmácia | Bioxan Composto Vallée 500 mL | ? | frasco | grupo: vitaminas, ferro e fígado (antitóxico - confirmar bula)
+Farmácia | Fortemil (soro energético e hidratante com vitaminas, Ourofino) 500 mL | ? | frasco | grupo: soros e cálcio
+Farmácia | ValléeCálcio (cálcio, fósforo, magnésio e glicose) 250 mL | ? | frasco | grupo: soros e cálcio
+Farmácia | Calfomag (cálcio, fósforo, magnésio, 20% dextrose, JA Saúde Animal) 500 mL | ? | frasco | grupo: soros e cálcio
+Farmácia | Ruminol VTQ (Vetoquinol, oral) 100 mL | ? | frasco | grupo: digestivo
+Farmácia | Ungüento Pearson 250 g | ? | pote | grupo: uso externo
+Farmácia | Terra-Cortril Spray (oxitetraciclina + hidrocortisona, Zoetis) 125 mL | ? | frasco | grupo: uso externo
+Farmácia | Tanicid (Indubras) | ? | frasco | grupo: uso externo (confirmar bula)
+Farmácia | Tanidil | ? | pote | grupo: uso externo (confirmar bula)
+Farmácia | Eqvalan Pasta (ivermectina, Boehringer) seringa 6,42 g | ? | seringa | grupo: cavalos
+Farmácia | Equest (moxidectina gel, Zoetis) seringa 12,2 g | ? | seringa | grupo: cavalos
