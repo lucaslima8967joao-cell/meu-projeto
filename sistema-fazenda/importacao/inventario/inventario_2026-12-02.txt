@@ -60,3 +60,4 @@ Farmácia | Tanicid (Indubras) | ? | frasco | grupo: uso externo (confirmar bula
 Farmácia | Tanidil | ? | pote | grupo: uso externo (confirmar bula)
 Farmácia | Eqvalan Pasta (ivermectina, Boehringer) seringa 6,42 g | ? | seringa | grupo: cavalos
 Farmácia | Equest (moxidectina gel, Zoetis) seringa 12,2 g | ? | seringa | grupo: cavalos
+Farmácia | Bainha de inseminação | 2000 | un | 40 pacotes x 50
