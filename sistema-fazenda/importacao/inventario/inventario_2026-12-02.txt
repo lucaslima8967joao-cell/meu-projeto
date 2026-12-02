@@ -1,3 +1,4 @@
 # Inventário da fazenda - 02/12/2026 (anotado pelo chat; lançar no sistema depois de conferido)
 # formato: local | item | quantidade | unidade | obs
 Farmácia | Brincos de identificação (caixas Fockink e Allflex Linha Ultra, amarelos) | 31 | caixa | ?marca de cada caixa e quantos brincos por caixa a confirmar (etiqueta de uma caixa: "24 CTS")
+Farmácia | Brinco BHL/JUR branco (Allflex - An Antelliq Company, produto 11620804) - caixa com 25 conjuntos | 21 | caixa | 21 x 25 = 525 conjuntos; na mesma caixa de papelão havia 1 caixa amarela Allflex Linha Ultra ("Brinco fêmea LF Ultra BR") - confirmar se entra nas 21
