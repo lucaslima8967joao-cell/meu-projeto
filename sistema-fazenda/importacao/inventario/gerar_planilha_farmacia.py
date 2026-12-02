@@ -20,13 +20,18 @@ for x in L:
     x['st']='VENCIDO' if f<hoje else 'Vence em até 90 dias' if f<='2027-03-02' else 'OK'
 cores={'VENCIDO':'F8CBAD','Vence em até 90 dias':'FFF2A8','OK':'E2F0D9','Sem validade':'EDEDED'}
 fino=Side(style='thin',color='BFBFBF'); B=Border(top=fino,bottom=fino,left=fino,right=fino)
+def cab(sh,n,sub):
+  L_=openpyxl.utils.get_column_letter(n)
+  sh.append(['FAZENDA AGROPECUÁRIA SANTA ADRIANA II']); sh.merge_cells(f'A1:{L_}1'); c=sh['A1']; c.font=Font(bold=True,size=20,color='FFFFFF'); c.fill=PatternFill('solid',fgColor='1F5F3A'); c.alignment=Alignment(horizontal='center',vertical='center'); sh.row_dimensions[1].height=40
+  sh.append(['Inventário da Farmácia · '+sub+' · 02/12/2026']); sh.merge_cells(f'A2:{L_}2'); sh['A2'].font=Font(bold=True,size=13,color='1F5F3A'); sh['A2'].alignment=Alignment(horizontal='center')
 wb=openpyxl.Workbook(); ws=wb.active; ws.title='Inventário'
-ws.append(['Inventário da Farmácia – Fazenda Santa Adriana II']); ws['A1'].font=Font(bold=True,size=14)
-ws.append([f'Contagem de 02/12/2026 · {len(L)} itens · lançado no sistema de gestão']); ws['A2'].font=Font(italic=True,color='595959')
+ws.append(['FAZENDA AGROPECUÁRIA SANTA ADRIANA II']); ws.merge_cells('A1:G1'); ws['A1'].font=Font(bold=True,size=26,color='FFFFFF'); ws['A1'].fill=PatternFill('solid',fgColor='1F5F3A'); ws['A1'].alignment=Alignment(horizontal='center',vertical='center'); ws.row_dimensions[1].height=48
+ws.append(['Inventário da Farmácia']); ws.merge_cells('A2:G2'); ws['A2'].font=Font(bold=True,size=16,color='1F5F3A'); ws['A2'].alignment=Alignment(horizontal='center'); ws.row_dimensions[2].height=26
+ws.append([f'Contagem de 02/12/2026 · {len(L)} itens · lançado no sistema de gestão']); ws.merge_cells('A3:G3'); ws['A3'].font=Font(italic=True,color='595959'); ws['A3'].alignment=Alignment(horizontal='center')
 H=['Grupo','Produto','Quantidade','Unidade','Validade','Situação','Observação']
 ws.append(H)
 for i,c in enumerate(H,1):
-  x=ws.cell(3,i); x.font=Font(bold=True,color='FFFFFF'); x.fill=PatternFill('solid',fgColor='305496'); x.alignment=Alignment(horizontal='center'); x.border=B
+  x=ws.cell(4,i); x.font=Font(bold=True,color='FFFFFF'); x.fill=PatternFill('solid',fgColor='305496'); x.alignment=Alignment(horizontal='center'); x.border=B
 grupo=None
 for x in L:
   if x['g']!=grupo:
@@ -38,13 +43,13 @@ for x in L:
     if i in (3,4,5): ws.cell(r,i).alignment=Alignment(horizontal='center')
   ws.cell(r,6).fill=PatternFill('solid',fgColor=cores[x['st']]); ws.cell(r,6).font=Font(bold=x['st']!='OK')
 for col,w in zip('ABCDEFG',[26,44,11,10,13,20,60]): ws.column_dimensions[col].width=w
-ws.freeze_panes='A4'; ws.print_title_rows='3:3'; ws.page_setup.orientation='landscape'; ws.sheet_properties.pageSetUpPr.fitToPage=True; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.page_margins=PageMargins(left=.3,right=.3,top=.4,bottom=.4)
+ws.freeze_panes='A5'; ws.print_title_rows='4:4'; ws.page_setup.orientation='landscape'; ws.sheet_properties.pageSetUpPr.fitToPage=True; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.page_margins=PageMargins(left=.3,right=.3,top=.4,bottom=.4)
 for nome,filtro in [('Vencidos',lambda x:x['st']=='VENCIDO'),('Vencem em 90 dias',lambda x:x['st']=='Vence em até 90 dias')]:
-  s=wb.create_sheet(nome); s.append(['Grupo','Produto','Quantidade','Unidade','Validade']); [setattr(c,'font',Font(bold=True)) for c in s[1]]
+  s=wb.create_sheet(nome); cab(s,5,nome); s.append(['Grupo','Produto','Quantidade','Unidade','Validade']); [setattr(c,'font',Font(bold=True)) for c in s[s.max_row]]
   for x in L:
     if filtro(x): s.append([x['g'],x['n'],x['q'],x['u'],x['val']])
   for col,w in zip('ABCDE',[26,44,11,10,12]): s.column_dimensions[col].width=w
-r=wb.create_sheet('Resumo'); r.append(['Grupo','Itens','Vencidos','Vencem em 90 dias']); [setattr(c,'font',Font(bold=True)) for c in r[1]]
+r=wb.create_sheet('Resumo'); cab(r,4,'Resumo'); r.append(['Grupo','Itens','Vencidos','Vencem em 90 dias']); [setattr(c,'font',Font(bold=True)) for c in r[r.max_row]]
 for g in dict.fromkeys(x['g'] for x in L):
   it=[x for x in L if x['g']==g]; r.append([g,len(it),sum(x['st']=='VENCIDO' for x in it),sum(x['st']=='Vence em até 90 dias' for x in it)])
 r.append(['TOTAL',len(L),sum(x['st']=='VENCIDO' for x in L),sum(x['st']=='Vence em até 90 dias' for x in L)]); [setattr(c,'font',Font(bold=True)) for c in r[r.max_row]]
