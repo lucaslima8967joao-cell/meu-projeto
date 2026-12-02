@@ -1,0 +1,3 @@
+# Inventário da fazenda - 02/12/2026 (anotado pelo chat; lançar no sistema depois de conferido)
+# formato: local | item | quantidade | unidade | obs
+Farmácia | Brincos de identificação (caixas Fockink e Allflex Linha Ultra, amarelos) | 31 | caixa | ?marca de cada caixa e quantos brincos por caixa a confirmar (etiqueta de uma caixa: "24 CTS")
