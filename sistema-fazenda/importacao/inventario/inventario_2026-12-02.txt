@@ -5,3 +5,4 @@ Farmácia | Brinco BHL/JUR branco (Allflex - An Antelliq Company, produto 116208
 Farmácia | Top Tag 180 (Zoetis) - brinco inseticida para mosca-dos-chifres, diazinon 45% (6,75 g por brinco de 15 g) - pacote com 10 brincos | 45 | pacote | 45 x 10 = 450 brincos; partida 100/23, fabricação MAR/23, vencimento MAR/2? (último dígito não legível na foto - provável vencido); 1 pacote rasgado/danificado; carência zero (carne e leite)
 Farmácia | Top Tag 180 (Zoetis) - caixa fechada com 2 sachês de 10 brincos (20 brincos) | 27 | caixa | 27 x 20 = 540 brincos; validade a conferir (somando com os 45 pacotes avulsos: 990 brincos de Top Tag)
 # Lucas confirmou: Top Tag em pacote solto e em caixa fechada é o MESMO produto -> lançar como um item só: 990 brincos (45 sachês avulsos + 27 caixas)
+# Top Tag: deixar junto (Lucas). Validade ainda não confirmada - na foto: fabricação MAR/23, vencimento MAR/2? ilegível
