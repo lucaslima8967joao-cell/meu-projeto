@@ -6,3 +6,37 @@ Farmácia | Top Tag 180 (Zoetis) - brinco inseticida para mosca-dos-chifres, dia
 Farmácia | Top Tag 180 (Zoetis) - caixa fechada com 2 sachês de 10 brincos (20 brincos) | 27 | caixa | 27 x 20 = 540 brincos; validade a conferir (somando com os 45 pacotes avulsos: 990 brincos de Top Tag)
 # Lucas confirmou: Top Tag em pacote solto e em caixa fechada é o MESMO produto -> lançar como um item só: 990 brincos (45 sachês avulsos + 27 caixas)
 # Top Tag: deixar junto (Lucas). Validade ainda não confirmada - na foto: fabricação MAR/23, vencimento MAR/2? ilegível
+# --- Farmácia da pecuária: medicamentos identificados pelas fotos (quantidade A CONTAR - Lucas vai mandar) ---
+Farmácia | Ivergen Platinum 3,15% (ivermectina, Biogénesis Bagó) 500 mL | ? | frasco | grupo: vermífugos/antiparasitários
+Farmácia | Solution 3,5% (ivermectina, MSD) 1 L | ? | frasco | grupo: vermífugos/antiparasitários
+Farmácia | Ripercol L 150F (levamisol, Zoetis) 250 mL | ? | frasco | grupo: vermífugos/antiparasitários
+Farmácia | Imizol (imidocarb, MSD) 15 mL | ? | frasco | grupo: tristeza parasitária
+Farmácia | Ganaseg (diminazeno) | ? | frasco | grupo: tristeza parasitária
+Farmácia | Terramicina/LA (oxitetraciclina, Zoetis) 50 mL | ? | frasco | grupo: antibióticos
+Farmácia | Clamoxyl (amoxicilina, Zoetis) 50 mL | ? | frasco | grupo: antibióticos
+Farmácia | Pencivet Plus PPU (penicilinas, MSD) 50 mL | ? | frasco | grupo: antibióticos
+Farmácia | Kinetomax (enrofloxacina, Elanco) 100 mL | ? | frasco | grupo: antibióticos
+Farmácia | Zelotril Plus (enrofloxacina) | ? | frasco | grupo: antibióticos
+Farmácia | CEF 50 (ceftiofur, Agener União) 100 mL | ? | frasco | grupo: antibióticos
+Farmácia | Cantrimol (antibiótico + anti-inflamatório, Biogénesis Bagó) 30 mL | ? | frasco | grupo: antibióticos
+Farmácia | D-500 (dipirona, Zoetis) 50 mL | ? | frasco | grupo: anti-inflamatório/analgésico
+Farmácia | Diuzon (triclormetiazida + dexametasona, Chemitec) 50 mL | ? | frasco | grupo: anti-inflamatório/analgésico
+Farmácia | Catosal B12 (Elanco) 100 mL | ? | frasco | grupo: vitaminas e fortificantes
+Farmácia | Monovin B12 (Bravet) 20 mL | ? | frasco | grupo: vitaminas e fortificantes
+Farmácia | Monovin K (vitamina K, Bravet) 20 mL | ? | frasco | grupo: vitaminas e fortificantes
+Farmácia | Cobalzan (Bravet) 100 mL | ? | frasco | grupo: vitaminas e fortificantes
+Farmácia | Fortgal Plus 50 mL | ? | frasco | grupo: vitaminas e fortificantes (confirmar bula)
+Farmácia | Óleo Canforado (UCB) 20 mL | ? | frasco | grupo: vitaminas e fortificantes / estimulante
+Farmácia | Sincrogest (progesterona, Ourofino) 50 mL | ? | frasco | grupo: reprodução/IATF
+Farmácia | E.C.P. (cipionato de estradiol, Zoetis) | ? | frasco | grupo: reprodução/IATF
+Farmácia | Ciclase DL (cloprostenol, Zoetis) 100 mL | ? | frasco | grupo: reprodução/IATF
+Farmácia | Ovalyse (gonadorelina/GnRH, Zoetis) 100 mL | ? | frasco | grupo: reprodução/IATF
+Farmácia | Ocitocina Forte UCB 100 mL | ? | frasco | grupo: reprodução/parto
+Farmácia | OcitoPec (ocitocina, Vaxxinova) 100 mL | ? | frasco | grupo: reprodução/parto
+Farmácia | Bertac larvicida (Pearson) 1 L | ? | lata | grupo: uso externo/bicheira/umbigo
+Farmácia | Cidental spray 250 mL | ? | frasco | grupo: uso externo/bicheira/umbigo
+Farmácia | Umbicura | ? | frasco | grupo: uso externo/bicheira/umbigo
+Farmácia | Blo-trol (Zoetis) 150 mL | ? | frasco | grupo: digestivo (timpanismo)
+Farmácia | Verrutrat (clorobutanol, UCB) 20 mL | ? | frasco | grupo: outros (verruga)
+Farmácia | Composto Específico P. Esser | ? | frasco | grupo: outros (confirmar bula - desenho de escorpião)
+Farmácia | CB-30 TA (desinfetante, Ourofino) 1 L | ? | frasco | grupo: limpeza/desinfecção - fora da prateleira de remédios
