@@ -4,5 +4,5 @@ Ureia | 44 sacos x 50 kg = 2.200 kg
 Sal branco Forsal | 151 sacos x 25 kg = 3.775 kg
 Núcleo Connan Mult | 34 sacos x 25 kg = 850 kg
 Suplemento vitamínico Iko (equinos) | 3 sacos x 25 kg = 75 kg
-Farelo de soja | 24 bags (peso a confirmar)
-# PENDENTE: "100 núcleo de 25 kg" (qual núcleo?) e saída de 60 sacos de sal (Fertitec?) - destino a confirmar
+Farelo de soja | 24 bags x 600 kg = 14.400 kg
+# Saída 60 sacos Connan Fertitec (1.800 kg) do barracão - destino não informado. PENDENTE: "100 núcleo de 25 kg" (qual núcleo?)
