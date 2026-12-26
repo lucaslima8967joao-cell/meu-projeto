@@ -15,8 +15,10 @@ c.setTitle("Portfólio – João Lucas Lima de Souza")
 pg=[0]
 def foto(path,x,y,w,h):
     ir=ImageReader(D+path); iw,ih=ir.getSize()
-    s=max(w/iw,h/ih); dw,dh=iw*s,ih*s
+    inteira=path in ("n1.jpg","n9.jpg")
+    s=(min if inteira else max)(w/iw,h/ih); dw,dh=iw*s,ih*s
     c.saveState(); p=c.beginPath(); p.roundRect(x,y,w,h,6); c.clipPath(p,stroke=0)
+    if inteira: c.setFillColor(HexColor("#2B2B2B")); c.rect(x,y,w,h,fill=1,stroke=0)
     c.drawImage(ir,x+(w-dw)/2,y+(h-dh)/2,dw,dh); c.restoreState()
 def topo(t,sub=None):
     c.setFillColor(VD); c.rect(0,H-70,W,70,fill=1,stroke=0)
@@ -83,10 +85,25 @@ itens=["Planilha de controle de IATF (MCP, Cyclase, implantes e diagnóstico por
        "Pedido de compras organizado por grupos (agropecuária, diversos, papelaria)",
        "Acompanhamento de pastos (VER PASTO) e lotes",
        "Guia de tratamento de diarreia em bezerros para a equipe",
+       "Controle de qualidade da dieta e do suplemento",
        "Projeto de currais e novas estruturas"]
 c.setFont("LS",10.5); c.setFillColor(HexColor("#222222"))
 for t in itens:
     yy-=18; c.setFillColor(VD); c.circle(M+5,yy+3.5,2.5,fill=1,stroke=0); c.setFillColor(HexColor("#222222")); c.drawString(M+15,yy,t)
+rodape()
+
+
+# IATF
+topo("Reprodução – IATF","Do protocolo ao diagnóstico, com controle por lote")
+gw=(W-2*M-14)/2
+foto("n8.jpg",M,H-90-560,gw,560); c.setFillColor(HexColor("#222222")); c.setFont("LS",9.5); c.drawString(M+2,H-90-574,"Iniciando mais uma IATF – implantes e materiais")
+foto("n6.jpg",M+gw+14,H-90-560,gw,560); c.drawString(M+gw+16,H-90-574,"Trabalho no tronco durante o manejo reprodutivo")
+c.setFillColor(VC); c.roundRect(M,50,W-2*M,95,8,fill=1,stroke=0)
+c.setFillColor(VD); c.setFont("LSB",12); c.drawString(M+15,122,"Resultado da estação 2026/2027")
+c.setFillColor(HexColor("#222222")); c.setFont("LS",10.5)
+c.drawString(M+15,102,"366 vacas com diagnóstico • 259 prenhas • 70,8% de prenhez")
+c.drawString(M+15,84,"Mais 318 vacas aguardando diagnóstico (2ª IA 19/12 e segunda chance 20/11)")
+c.drawString(M+15,66,"Todos os lotes controlados em planilha: implante, MCP, Cyclase, Gonadiol e DG")
 rodape()
 
 # 3 PASTAGEM / ÁGUA / NUTRIÇÃO
@@ -95,12 +112,43 @@ grade([("12.jpg","Pastagem formada e vedada"),("capim225.jpg","Capim medido com 
        ("10.jpg","Bebedouro limpo e abastecido"),("11.jpg","Lote no cocho – suplementação")])
 rodape()
 
+
+# NUTRIÇÃO / CONFINAMENTO
+topo("Nutrição e confinamento","Qualidade da dieta, mistura e trato")
+grade([("n9.jpg","Dieta: pouca mistura x bem homogeneizada"),("n1.jpg","Suplemento: correto x empedrado"),
+       ("n7.jpg","Lote no curral de confinamento"),("vf2.jpg","Trato no cocho com vagão forrageiro (vídeo)")])
+rodape()
+
 # 4 MANEJO / ESTRUTURA
 topo("Manejo, rebanho e estrutura","Curral, lotes e projetos em andamento")
 gw=(W-2*M-14)/2
 foto("03.jpg",M,H-90-330,gw,330); c.setFillColor(HexColor("#222222")); c.setFont("LS",9.5); c.drawString(M+2,H-90-344,"Manejo de vacas e bezerros no curral")
 foto("15.jpg",M+gw+14,H-90-330,gw,330); c.drawString(M+gw+16,H-90-344,"Nova estrutura em construção – \"os projetos não param\"")
 foto("eucalipto.jpg",M,90,W-2*M,280); c.drawString(M+2,76,"Área de pastagem com eucalipto")
+rodape()
+
+
+# MÁQUINAS / ESCRITÓRIO
+topo("Máquinas, operação e escritório","Do campo ao computador")
+grade([("n2.jpg","Operação de pá carregadeira"),("n4.jpg","Trator com concha – transporte de postes"),
+       ("n5.jpg","Trator de grande porte em operação"),("n3.jpg","Escritório – planilhas de controle no Excel")])
+rodape()
+
+# VÍDEOS
+topo("Vídeos do dia a dia","Quadros dos vídeos – os arquivos completos vão junto")
+vids=[("vf1.jpg","Confinamento ao entardecer","28 s"),("vf2.jpg","Trato com vagão no cocho","20 s"),
+      ("vf3.jpg","Conferência da ração","12 s"),("vf4.jpg","Rotina na fazenda","34 s"),
+      ("vf5.jpg","Manejo de boi no curral","23 s"),("vf6.jpg","Operação de pá carregadeira","18 s"),
+      ("vf7.jpg","Equipe de máquinas no campo","40 s")]
+vw=(W-2*M-3*10)/4; vh=vw*1.7
+for i,(f,leg,dur) in enumerate(vids):
+    col=i%4; lin=i//4
+    x=M+col*(vw+10); y=H-95-(lin+1)*(vh+40)+40
+    foto(f,x,y,vw,vh)
+    c.setFillColor(white); c.setFillAlpha(0.85); c.circle(x+vw/2,y+vh/2,16,fill=1,stroke=0); c.setFillAlpha(1)
+    c.setFillColor(VD); p=c.beginPath(); p.moveTo(x+vw/2-5,y+vh/2-8); p.lineTo(x+vw/2-5,y+vh/2+8); p.lineTo(x+vw/2+9,y+vh/2); p.close(); c.drawPath(p,fill=1,stroke=0)
+    c.setFillColor(HexColor("#222222")); c.setFont("LS",8.5); c.drawString(x+1,y-12,leg)
+    c.setFillColor(CZ); c.setFont("LS",8); c.drawString(x+1,y-23,"Vídeo • "+dur)
 rodape()
 
 # 5 e 6 SANIDADE
