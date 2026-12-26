@@ -15,7 +15,7 @@ c.setTitle("Portfólio – João Lucas Lima de Souza")
 pg=[0]
 def foto(path,x,y,w,h):
     ir=ImageReader(D+path); iw,ih=ir.getSize()
-    inteira=path in ("n1.jpg","n9.jpg")
+    inteira=path in ("n1.jpg","n9.jpg","pneu.jpg","parto.jpg")
     s=(min if inteira else max)(w/iw,h/ih); dw,dh=iw*s,ih*s
     c.saveState(); p=c.beginPath(); p.roundRect(x,y,w,h,6); c.clipPath(p,stroke=0)
     if inteira: c.setFillColor(HexColor("#2B2B2B")); c.rect(x,y,w,h,fill=1,stroke=0)
@@ -119,6 +119,13 @@ grade([("n9.jpg","Dieta: pouca mistura x bem homogeneizada"),("n1.jpg","Suplemen
        ("n7.jpg","Lote no curral de confinamento"),("vf2.jpg","Trato no cocho com vagão forrageiro (vídeo)")])
 rodape()
 
+
+# SILAGEM
+topo("Silagem","Reserva de alimento para o rebanho")
+foto("s1.jpg",M,H-90-300,W-2*M,295); c.setFillColor(HexColor("#222222")); c.setFont("LS",9.5); c.drawString(M+2,H-90-314,"Compactação do silo com tratores e rolo")
+foto("s2.jpg",M,H-90-640,W-2*M,295); c.drawString(M+2,H-90-654,"Silos de superfície cobertos com lona")
+rodape()
+
 # 4 MANEJO / ESTRUTURA
 topo("Manejo, rebanho e estrutura","Curral, lotes e projetos em andamento")
 gw=(W-2*M-14)/2
@@ -135,21 +142,29 @@ grade([("n2.jpg","Operação de pá carregadeira"),("n4.jpg","Trator com concha 
 rodape()
 
 # VÍDEOS
-topo("Vídeos do dia a dia","Quadros dos vídeos – os arquivos completos vão junto")
-vids=[("vf1.jpg","Confinamento ao entardecer","28 s"),("vf2.jpg","Trato com vagão no cocho","20 s"),
-      ("vf3.jpg","Conferência da ração","12 s"),("vf4.jpg","Rotina na fazenda","34 s"),
-      ("vf5.jpg","Manejo de boi no curral","23 s"),("vf6.jpg","Operação de pá carregadeira","18 s"),
-      ("vf7.jpg","Equipe de máquinas no campo","40 s")]
-vw=(W-2*M-3*10)/4; vh=vw*1.7
-for i,(f,leg,dur) in enumerate(vids):
-    col=i%4; lin=i//4
-    x=M+col*(vw+10); y=H-95-(lin+1)*(vh+40)+40
-    foto(f,x,y,vw,vh)
-    c.setFillColor(white); c.setFillAlpha(0.85); c.circle(x+vw/2,y+vh/2,16,fill=1,stroke=0); c.setFillAlpha(1)
-    c.setFillColor(VD); p=c.beginPath(); p.moveTo(x+vw/2-5,y+vh/2-8); p.lineTo(x+vw/2-5,y+vh/2+8); p.lineTo(x+vw/2+9,y+vh/2); p.close(); c.drawPath(p,fill=1,stroke=0)
-    c.setFillColor(HexColor("#222222")); c.setFont("LS",8.5); c.drawString(x+1,y-12,leg)
-    c.setFillColor(CZ); c.setFont("LS",8); c.drawString(x+1,y-23,"Vídeo • "+dur)
-rodape()
+def pagina_videos(titulo,sub,vids,prop=1.7):
+    topo(titulo,sub)
+    vw=(W-2*M-3*10)/4; vh=vw*prop
+    for i,(f,leg,dur) in enumerate(vids):
+        col=i%4; lin=i//4
+        x=M+col*(vw+10); y=H-95-(lin+1)*(vh+40)+40
+        foto(f,x,y,vw,vh)
+        c.setFillColor(white); c.setFillAlpha(0.85); c.circle(x+vw/2,y+vh/2,16,fill=1,stroke=0); c.setFillAlpha(1)
+        c.setFillColor(VD); p=c.beginPath(); p.moveTo(x+vw/2-5,y+vh/2-8); p.lineTo(x+vw/2-5,y+vh/2+8); p.lineTo(x+vw/2+9,y+vh/2); p.close(); c.drawPath(p,fill=1,stroke=0)
+        c.setFillColor(HexColor("#222222")); c.setFont("LS",8.5); c.drawString(x+1,y-12,leg)
+        c.setFillColor(CZ); c.setFont("LS",8); c.drawString(x+1,y-23,"Vídeo • "+dur)
+    rodape()
+pagina_videos("Vídeos do dia a dia","Quadros dos vídeos – os arquivos completos vão junto",[
+    ("vf1.jpg","Confinamento ao entardecer","28 s"),("vf2.jpg","Trato com vagão no cocho","20 s"),
+    ("vf3.jpg","Conferência da ração","12 s"),("vf4.jpg","Rotina na fazenda","34 s"),
+    ("vf5.jpg","Manejo de boi no curral","23 s"),("vf6.jpg","Operação de pá carregadeira","18 s"),
+    ("vf7.jpg","Equipe de máquinas no campo","40 s"),("wf10.jpg","Exame da tropa (cavalos)","59 s")])
+pagina_videos("Vídeos – máquinas e lavoura","Experiência com trator, plantio, colheita e pá carregadeira",[
+    ("wf1.jpg","Operação de trator","34 s"),("wf2.jpg","Plantio com piloto automático","34 s"),
+    ("wf3.jpg","Trabalho noturno na lavoura","24 s"),("wf4.jpg","Plantio noturno","36 s"),
+    ("wf5.jpg","Pá carregadeira no campo","42 s"),("wf6.jpg","Pá carregadeira – aterro","46 s"),
+    ("wf7.jpg","Operação de máquina","20 s"),("wf8.jpg","Colheita – descarga de grãos","20 s"),
+    ("wf9.jpg","Na cabine durante a safra","22 s"),("wf11.jpg","Rotina na fazenda","26 s")],prop=1.45)
 
 # 5 e 6 SANIDADE
 topo("Sanidade – casos atendidos (1)","Atendimento rápido no tronco e no campo")
@@ -159,6 +174,20 @@ rodape()
 topo("Sanidade – casos atendidos (2)","Casco, lesões e acidentes no pasto")
 grade([("06.jpg","Lesão de casco – antes do tratamento"),("07.jpg","Casco tratado e protegido (animal 3637)"),
        ("08.jpg","Espinhos de ouriço retirados do bezerro"),("05.jpg","Avaliação de lesão no prepúcio")])
+rodape()
+
+
+# CASOS DE CAMPO
+topo("Casos de campo","Acompanhamento até o fim")
+gw=(W-2*M-14)/2
+foto("pneu.jpg",M,H-90-560,gw,560); c.setFillColor(HexColor("#222222")); c.setFont("LS",9.5)
+c.drawString(M+2,H-90-574,"Animal recuperado de doença respiratória")
+foto("parto.jpg",M+gw+14,H-90-560,gw,560); c.drawString(M+gw+16,H-90-574,"Parto difícil atendido no tronco – vaca salva")
+c.setFillColor(VC); c.roundRect(M,60,W-2*M,85,8,fill=1,stroke=0)
+c.setFillColor(HexColor("#222222")); c.setFont("LS",10.5)
+for i,t in enumerate(["Cada caso é acompanhado de perto: tratamento indicado pelo veterinário,",
+                      "cuidado diário e registro até a recuperação do animal."]):
+    c.drawString(M+15,118-i*18,t)
 rodape()
 
 # 7 ANTES E DEPOIS
