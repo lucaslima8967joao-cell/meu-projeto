@@ -64,14 +64,13 @@ st+=bl(["<b>Quanto dar:</b> peso do bezerro × % de desidratação = litros que 
  "<b>Diminuir a velocidade</b> se a respiração ficar muito rápida, tossir ou inchar.",
  "<b>Deu certo quando:</b> urina, levanta e volta o reflexo de mamar – passar para o soro oral.",
  "<b>Bicarbonato 8,4%:</b> nunca puro nem rápido na veia – precisa diluir. Dose com o Rafael."])
-st.append(KeepTogether([P("5. REMÉDIOS (ESTOQUE DA FARMÁCIA)",H),
- tab([["Quando","Remédio","Observação"],
- ["Febre, sangue nas fezes, bezerro caído","<b>Cantrimol</b> ou <b>Borgal</b> (sulfa + trimetoprim)","Antibiótico clássico para curso de bezerro."],
- ["Opção oral","<b>Terramicina pó</b>","Antibiótico pela boca."],
- ["Febre e dor","<b>Banamine</b>","<b>Só depois de hidratar</b> – em bezerro desidratado pode prejudicar o rim."],
- ["Ânimo e apetite","<b>Catosal B12</b> / <b>Monovin B12</b>","Ajuda a voltar a mamar."],
- ["Sangue nas fezes, mais de 3 semanas","<b>Farmacox</b> ou <b>Baycox</b> (toltrazurila)","Coccidiose. Farmacox está no pedido de 17/12."],
- ["NÃO USAR","<b>Corta Curso</b>","<b>Vencido desde 09/2026.</b>"]],[50,60,70],{6:VM})]))
+st.append(KeepTogether([P("5. REMÉDIOS – SOMENTE COM ORIENTAÇÃO DO VETERINÁRIO",H),
+ P("<b>Antibiótico, anti-inflamatório e dose: quem decide é o veterinário (Rafael).</b> Antes de aplicar, fale com ele e informe o peso do bezerro e o que ele já recebeu. Não misture antibióticos por conta própria.",N),Spacer(1,4),
+ tab([["Remédio","Orientação"],
+ ["<b>Clamoxyl</b> (amoxicilina)","Indicado pelo Rafael em 26/12: 4 dias seguidos, na dose que ele passar."],
+ ["<b>Banamine</b> (flunixin meglumine)","Indicado pelo Rafael junto com o antibiótico. Dar <b>só depois de hidratar</b>."],
+ ["<b>Farmacox</b> ou <b>Baycox</b> (toltrazurila)","Para coccidiose (sangue nas fezes, mais de 3 semanas) – confirmar com o Rafael."],
+ ["<b>Corta Curso</b>","<b>NÃO USAR – vencido desde 09/2026.</b>"]],[60,120],{4:VM})]))
 st.append(P("6. PREVENÇÃO",H))
 st+=bl(["Todo bezerro mamar o <b>colostro nas primeiras 6 horas</b> – se a vaca não deixar, ajudar ou dar na mamadeira.",
  "<b>Curar o umbigo</b> no nascimento, por 3 dias (Umbicura).",
