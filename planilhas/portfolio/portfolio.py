@@ -142,6 +142,8 @@ grade([("n2.jpg","Operação de pá carregadeira"),("n4.jpg","Trator com concha 
 rodape()
 
 # VÍDEOS
+VID={'vf1': '1iPuqyQddc4bmhmHQfKe8SDNxuqHPlCv1', 'vf2': '1tqvyotUVbvDCd554oZMpwErtnbutUoaW', 'vf3': '1CmkD9QGhlgxKhEPUlO9LTpxMFN407hnt', 'vf4': '1529SA4GDHW1LIMqNYwjyB7A5mCL76Jw6', 'vf5': '1F8gy-SBC3atw2Yqg-HAtSrJ6G9HtDZYW', 'vf6': '1uyxoNjvAmr_UP9RA-IFt2BLwlTS8I2BZ', 'vf7': '1BshIn_HV_qnngGJf9wEKNu73oVlHIFYo', 'wf10': '1co99__W_CjBdwg2hqxprbRQkolkNbODx', 'wf1': '1DSGBcp4y-nuI8fPdPusVYWopOTrX_6bh', 'wf2': '1xsI9L2LBLgLlNzQOhhYdcM-xkCCIkp5x', 'wf3': '1oIA0Xl4uaM7ofnAwE_4yOVmlXrFCKYND', 'wf4': '1f822zTIcgfk2oBnCAiKpPlR9_Gy2OfV5', 'wf5': '1_1hFDy9FPtGJvUJN_t61DoCcZbx_XXrX', 'wf6': '16CW0tGxxhQg38-FuRg-B96goMjn4VBaB', 'wf7': '1gDB6np4IC7WeSCnV4iKOqhQJ17o2ayXb', 'wf8': '1RdvzBMohOrcT4WIVprJfwc9eBKcRUuAF', 'wf9': '1yaUfpJArLKJkgERuh62rbFW2elV_u6JZ', 'wf11': '13zO_8HOEiPpc7z93z3xcsyWUyXaiPhah'}
+PASTA='https://drive.google.com/drive/folders/10zNDWrhylgD9miM68enzNktsyEHZjAa3'
 def pagina_videos(titulo,sub,vids,prop=1.7):
     topo(titulo,sub)
     vw=(W-2*M-3*10)/4; vh=vw*prop
@@ -152,9 +154,15 @@ def pagina_videos(titulo,sub,vids,prop=1.7):
         c.setFillColor(white); c.setFillAlpha(0.85); c.circle(x+vw/2,y+vh/2,16,fill=1,stroke=0); c.setFillAlpha(1)
         c.setFillColor(VD); p=c.beginPath(); p.moveTo(x+vw/2-5,y+vh/2-8); p.lineTo(x+vw/2-5,y+vh/2+8); p.lineTo(x+vw/2+9,y+vh/2); p.close(); c.drawPath(p,fill=1,stroke=0)
         c.setFillColor(HexColor("#222222")); c.setFont("LS",8.5); c.drawString(x+1,y-12,leg)
-        c.setFillColor(CZ); c.setFont("LS",8); c.drawString(x+1,y-23,"Vídeo • "+dur)
+        c.setFillColor(CZ); c.setFont("LS",8); c.drawString(x+1,y-23,"Vídeo • "+dur+" • toque para abrir")
+        url="https://drive.google.com/file/d/%s/view"%VID[f[:-4]]
+        c.linkURL(url,(x,y-26,x+vw,y+vh),relative=0)
+    c.setFillColor(VC); c.roundRect(M,45,W-2*M,34,6,fill=1,stroke=0)
+    c.setFillColor(VD); c.setFont("LSB",10); c.drawString(M+12,58,"Toque em qualquer vídeo para assistir. Todos os vídeos:")
+    c.setFillColor(HexColor("#1155CC")); c.setFont("LS",10); c.drawString(M+305,58,"abrir a pasta no Drive")
+    c.linkURL(PASTA,(M+300,50,W-M,74),relative=0)
     rodape()
-pagina_videos("Vídeos do dia a dia","Quadros dos vídeos – os arquivos completos vão junto",[
+pagina_videos("Vídeos do dia a dia","Toque no vídeo para assistir",[
     ("vf1.jpg","Confinamento ao entardecer","28 s"),("vf2.jpg","Trato com vagão no cocho","20 s"),
     ("vf3.jpg","Conferência da ração","12 s"),("vf4.jpg","Rotina na fazenda","34 s"),
     ("vf5.jpg","Manejo de boi no curral","23 s"),("vf6.jpg","Operação de pá carregadeira","18 s"),
