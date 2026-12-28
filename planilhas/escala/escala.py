@@ -52,24 +52,24 @@ el.append(p("<b>Importante:</b> a lei vale para o trabalhador rural igual ao da 
 
 el.append(p("2. COMO ESTÁ HOJE x O QUE A LEI PERMITE",H))
 el.append(tab([["","Hoje","Proposta nova"],
- ["Horário","6h às 18h (10h trabalho + 2h almoço)","Duas duplas, 8h de trabalho + 2h de almoço"],
+ ["Horário","6h às 18h (10h trabalho + 2h almoço)","Dois turnos, 8h de trabalho + 2h de almoço"],
  ["Horas por dia","10h (8h + 2h extras)","8h (sem extra)"],
  ["Dias por semana","–","5 dias + 2 folgas"],
  ["Horas por semana","50h ou mais","<b>40h</b> (já dentro do limite de 2027)"],
  ["Hora extra","Todo dia","Só em dia de serviço pesado (IATF, vacinação, embarque) – máx. 2h/dia"],
- ["Saída","18h todo dia","15h (Dupla A) ou 18h (Dupla B), revezando"]],
+ ["Saída","18h todo dia","15h (Turno 1) ou 18h (Turno 2), revezando"]],
  [3.6*cm,6.0*cm,7.6*cm],extra=[("BACKGROUND",(2,1),(2,-1),VD)]))
 
-el.append(p("3. HORÁRIO DAS DUAS DUPLAS (almoço de 2 horas)",H))
+el.append(p("3. HORÁRIO DOS DOIS TURNOS (almoço de 2 horas)",H))
 el.append(tab([["Turno","Entrada","Trabalho","Almoço","Trabalho","Saída","Total"],
- ["DUPLA A (cedo)","5h00","5h – 10h","10h – 12h","12h – 15h","15h00","8h"],
- ["DUPLA B (tarde)","8h00","8h – 12h","12h – 14h","14h – 18h","18h00","8h"]],
+ ["TURNO 1 (cedo)","5h00","5h – 10h","10h – 12h","12h – 15h","15h00","8h"],
+ ["TURNO 2 (tarde)","8h00","8h – 12h","12h – 14h","14h – 18h","18h00","8h"]],
  [3.4*cm,1.9*cm,2.4*cm,2.4*cm,2.4*cm,1.9*cm,2.8*cm],
  extra=[("ALIGN",(1,0),(-1,-1),"CENTER"),("BACKGROUND",(0,1),(-1,1),AM),("BACKGROUND",(0,2),(-1,2),CL),("FONT",(0,1),(0,-1),"LSB",9.5)]))
 el.append(Spacer(1,4))
-el+=bl(["<b>Das 5h às 18h sempre tem vaqueiro na fazenda</b> – quando uma dupla almoça, a outra está trabalhando.",
+el+=bl(["<b>Das 5h às 18h sempre tem vaqueiro na fazenda</b> – quando um turno almoça, o outro está trabalhando.",
         "<b>Todos juntos: 8h às 10h e 14h às 15h</b> – hora boa para curral, vacinação, IATF e apartação.",
-        "Dupla A: trato e ronda da manhã, água, conferência do gado. Dupla B: trato da tarde, ronda final e fecha o dia."])
+        "Turno 1: trato e ronda da manhã, água, conferência do gado. Turno 2: trato da tarde, ronda final e fecha o dia."])
 
 el.append(p("5. O QUE FAZER ANTES DE COMEÇAR",H))
 el+=bl(["<b>Levar esta proposta para o RH / contador da empresa</b> e conferir o contrato e o ponto.",
@@ -80,7 +80,7 @@ el+=bl(["<b>Levar esta proposta para o RH / contador da empresa</b> e conferir o
 from reportlab.platypus import PageBreak
 el.append(PageBreak())
 el.append(p("4. ESCALA DE FOLGAS – CICLO DE 4 SEMANAS",H))
-el.append(p("<b>A</b> = Dupla A (5h–15h) • <b>B</b> = Dupla B (8h–18h) • <b>FOLGA</b> = folga remunerada. Depois da 4ª semana, volta para a 1ª. Escreva o nome de cada vaqueiro na primeira coluna.",N))
+el.append(p("<b>T1</b> = Turno 1 (5h–15h) • <b>T2</b> = Turno 2 (8h–18h) • <b>FOLGA</b> = folga remunerada. Depois da 4ª semana, volta para a 1ª. Escreva o nome de cada vaqueiro (A, B, C, D) na primeira coluna. A planilha Controle_Jornada_Equipe.xlsx usa a mesma escala.",N))
 el.append(Spacer(1,5))
 DIAS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"]
 order=[(0,1),(0,6),(5,6),(2,3)]
@@ -91,13 +91,13 @@ for w in range(4):
     data=[["Semana %d"%(w+1)]+DIAS+["Horas"]]
     extra=[("ALIGN",(1,0),(-1,-1),"CENTER"),("FONT",(0,1),(0,-1),"LSB",9.5)]
     for i in range(4):
-        row=["Vaqueiro %d: ________"%(i+1)]
+        row=["Vaqueiro %s: ________"%"ABCD"[i]]
         for d in range(7):
             if d in fol[i]:
                 row.append("FOLGA"); extra.append(("BACKGROUND",(d+1,i+1),(d+1,i+1),VD)); extra.append(("FONT",(d+1,i+1),(d+1,i+1),"LSB",8.5))
             else:
-                s="A" if i in A else "B"; row.append(s)
-                extra.append(("BACKGROUND",(d+1,i+1),(d+1,i+1),AM if s=="A" else CL))
+                s="T1" if i in A else "T2"; row.append(s)
+                extra.append(("BACKGROUND",(d+1,i+1),(d+1,i+1),AM if s=="T1" else CL))
         row.append("40h"); data.append(row)
     cov=[sum(1 for i in range(4) if d not in fol[i]) for d in range(7)]
     data.append(["Vaqueiros no dia"]+[str(x) for x in cov]+[""])
@@ -107,7 +107,7 @@ el+=blocos
 el+=bl(["Cada vaqueiro trabalha <b>5 dias</b> e tem <b>2 folgas seguidas</b> por semana = <b>40 horas</b>.",
         "Cada um folga <b>2 domingos a cada 4 semanas</b> (a lei pede pelo menos 1) e nunca passa de <b>5 dias seguidos</b> trabalhando (a lei permite até 6).",
         "Todo dia tem <b>pelo menos 1 vaqueiro em cada turno</b>. Nos dias com só 2 vaqueiros (segunda e domingo), deixe só o serviço de rotina: trato, água e ronda.",
-        "A dupla troca toda semana: quem foi Dupla A numa semana vai para a Dupla B na outra. Da B (sai 18h) para a A (entra 5h) ficam 11h de descanso – o mínimo da lei."])
+        "O turno troca toda semana: quem foi Turno 1 numa semana vai para o Turno 2 na outra. Do Turno 2 (sai 18h) para o Turno 1 (entra 5h) ficam 11h de descanso – o mínimo da lei."])
 
 el.append(Spacer(1,8))
 el.append(p("<b>Atenção:</b> este material é um resumo para organizar a equipe, feito com base em notícias e guias de federações e escritórios (não no texto oficial). Há divergências sobre detalhes de transição e uma decisão do STF em andamento. Confirme com o RH/contador e o Sindicato Rural antes de aplicar.",S))
