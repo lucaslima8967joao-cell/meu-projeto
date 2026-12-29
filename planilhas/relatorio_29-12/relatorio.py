@@ -42,12 +42,10 @@ for x in D["resumo"]: st.append(p("• "+x,N))
 # FARMACIA
 st.append(p("1. FARMÁCIA – RETIRADAS LANÇADAS (19/12 a 29/12)",H))
 st.append(tab(["Data","Funcionário","Remédio","Qtd"],D["farm_ret"],[2.2,4,8.5,1.6]))
-st.append(p("Estoque dos remédios que saíram",H2))
-st.append(tab(["Remédio","Contagem 17/12","Saiu","Estoque agora","Situação"],D["farm_est"],[6.5,2.6,1.6,2.6,4.5],sit_color))
+st.append(KeepTogether([p("Estoque dos remédios que saíram",H2),tab(["Remédio","Contagem 17/12","Saiu","Estoque agora","Situação"],D["farm_est"],[6.5,2.6,1.6,2.6,4.5],sit_color)]))
 st.append(p("Vermelho = negativo ou vencido · Amarelo = zerado (comprar).",S))
 for x in D["farm_obs"]: st.append(p("• "+x,N))
 # ALMOX
-st.append(PageBreak())
 st.append(p("2. ALMOXARIFADO",H))
 if D.get("alm_ret"):
     st.append(p("Retiradas lançadas",H2))
