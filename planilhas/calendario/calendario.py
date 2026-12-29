@@ -24,22 +24,24 @@ def p(x,st=CE): return Paragraph(x,st)
 
 # (data, dia, tipo, servico, lote, qtd, obs)
 ev=[
-("06/01","Qua","DG","DG + D0 das vazias","Segunda chance (IA 20/11) – vacas e novilhas soltas","208","Vazias já entram no implante na hora"),
-("06/01","Qua","DG","DG + D0 das vazias","IA 01 – novilhas super precoce (pasto 28, IA 30/11)","127","Vazias já entram no implante na hora"),
-("06/01","Qua","DG","DG + D0 das vazias","IA 02 – lote 128, pasto 17 (IA 10/12)","128","27 dias de IA: confirmar com o Rafael se já dá para o DG"),
-("","","OUTRO","<b>TOTAL DO DIA 06/01</b>","","<b>463</b>","<b>1 dia de Rafael</b>"),
-("14/01","Qui","D8","D8 (tirar implante)","Todas as vazias do dia 06/01","~140*","eCG só nas vacas (estoque zerado – comprar)"),
-("16/01","Sáb","IATF","IATF","Todas as vazias do dia 06/01","~140*",""),
-("16/01","Sáb","OUTRO","Pesar e separar + D0","Precocinhas novas para entrar na estação","____","Separar as que têm peso e escore e já implantar"),
-("16/01","Sáb","DG","DG + D0 das vazias","2ª IA / ressinc. de 19/12 (multíparas 1º ao 4º lote)","110","28 dias de IA"),
-("16/01","Sáb","D0","D0 (implante)","Novilhas pasto 6","220","Sem eCG"),
-("16/01","Sáb","D0","D0 (implante)","Vacas paridas P28 + paridas de nov/dez sem protocolo","117 + ____","Com eCG no D8"),
-("","","OUTRO","<b>TOTAL DO DIA 16/01</b>","IATF ~140 + DG 110 + D0 ~370 + precocinhas","<b>~620</b>","<b>1 dia de Rafael – dia pesado</b>"),
-("24/01","Dom","D8","D8 (tirar implante)","Todo o gado que fez D0 em 16/01","~400 + ____","Domingo: combinar a escala da equipe"),
-("26/01","Ter","IATF","IATF","Todo o gado que fez D0 em 16/01","~400 + ____","1 dia de Rafael"),
+("06/01","Qua","DG","DG + D0 das vazias","5º LT de multíparas (IA 19/11)","103","Vazias já recebem o implante na hora"),
+("06/01","Qua","DG","DG + D0 das vazias","6º LT de multíparas (IA 19/11)","85",""),
+("06/01","Qua","DG","DG + D0 das vazias","1º LT de primíparas (IA 20/11)","101",""),
+("06/01","Qua","DG","DG + D0 das vazias","IA 01 – novilhas super precoce, pasto 28 (IA 30/11)","127",""),
+("","","OUTRO","<b>TOTAL DO DIA 06/01 – 1º dia de DG</b>","","<b>416</b>","<b>Vazias: ~125*</b>"),
+("07/01","Qui","DG","DG + D0 das vazias","Segunda chance – vacas solteiras + novilhas 24 m (IA 20/11)","208","Vazias já recebem o implante na hora"),
+("07/01","Qui","OUTRO","Pesar, separar e D0","Novilhas precocinhas novas para entrar na estação","____","Separar as que têm peso e já implantar"),
+("","","OUTRO","<b>TOTAL DO DIA 07/01 – 2º dia de DG</b>","DG 208 + precocinhas","<b>208 + ____</b>","<b>Vazias: ~62* + precocinhas</b>"),
+("14/01","Qui","D8","D8 (tirar implante)","<b>Lote único:</b> vazias de 06/01 e 07/01 + precocinhas","~187* + ____","Retirada num dia só. eCG só nas vacas (estoque zerado – comprar)"),
+("16/01","Sáb","IATF","IATF","<b>Lote único:</b> vazias de 06/01 e 07/01 + precocinhas","~187* + ____","Inseminação toda junta"),
+("16/01","Sáb","DG","DG + D0 das vazias","IA 02 – lote 128, pasto 17 (IA 10/12)","128","Aproveita o dia da IATF para o toque"),
+("16/01","Sáb","DG","DG + D0 das vazias","2ª IA / ressinc. das vazias do 1º ao 4º LT (IA 19/12)","110","Só 28 dias de IA: confirmar com o Rafael"),
+("","","OUTRO","<b>TOTAL DO DIA 16/01</b>","IATF ~187 + precocinhas · DG 238","<b>~425 + ____</b>","<b>Vazias do DG: ~71*</b>"),
+("24/01","Dom","D8","D8 (tirar implante)","Vazias do DG de 16/01","~71*","Domingo: combinar a escala"),
+("26/01","Ter","IATF","IATF","Vazias do DG de 16/01","~71*",""),
 ]
-fev=[("15/02","Seg","DG","DG + D0 das vazias","IATF de 16/01 (vazias do dia 06/01)"),
-("25/02","Qui","DG","DG + D0 das vazias","IATF de 26/01 (novilhas pasto 6, paridas, precocinhas, vazias da 2ª IA)")]
+fev=[("15/02","Seg","DG","DG + D0 das vazias","IATF de 16/01 (vazias de 06 e 07/01 + precocinhas)"),
+("25/02","Qui","DG","DG + D0 das vazias","IATF de 26/01 (vazias do lote 128 e da 2ª IA)")]
 
 doc=SimpleDocTemplate(sys.argv[1],pagesize=landscape(A4),leftMargin=1.2*cm,rightMargin=1.2*cm,topMargin=0.8*cm,bottomMargin=0.7*cm,
     title="Calendário de manejo – Janeiro 2027",author="Fazenda Santa Adriana II")
@@ -64,7 +66,7 @@ st.append(Spacer(1,4))
 st.append(p("<b>Regra da fazenda:</b> no dia do DG as vazias já recebem o implante (D0) na hora, para juntar o máximo de lotes e render o serviço da equipe e do Rafael. "
             "* Quantidade estimada: cerca de 30% de vazias, pela prenhez de 70,8% dos últimos DGs. O número certo sai no dia do DG. "
             "Os dias seguem o protocolo usado na fazenda: D0 → D8 (8 dias depois) → IATF (10 dias depois do D0) → DG cerca de 30 dias depois da IATF. "
-            "Dias do Rafael em janeiro: 06/01, 16/01 e 26/01.",N))
+            "Dias do Rafael em janeiro: 06/01, 07/01, 16/01 e 26/01. Números das planilhas de IATF do notebook (conferidos em 29/12).",N))
 st.append(PageBreak())
 st.append(p("FEVEREIRO – DG DAS INSEMINAÇÕES DE JANEIRO (previsão)",H))
 rows=[[p(h,HD) for h in ["Data","Dia","Serviço","Lote"]]]; sty=[("BACKGROUND",(0,0),(-1,0),colors.HexColor("#D9D9D9")),("GRID",(0,0),(-1,-1),0.5,colors.HexColor("#A6A6A6")),("VALIGN",(0,0),(-1,-1),"MIDDLE")]
@@ -78,9 +80,9 @@ chk=[
 "<b>Sêmen:</b> conferir quantas doses tem no botijão e de quais touros.",
 "<b>Luvas de inseminação:</b> só 200 na última contagem. Conferir e comprar.",
 "<b>Implantes, Gonadiol, Ciclase e E.C.P.:</b> conferir o estoque na planilha da farmácia antes de cada D0 e D8.",
-"<b>5º e 6º lotes de multíparas (188):</b> o DG/ressinc. estava previsto para 28–29/12. Confirmar se foi feito. Se não, encaixar em 06/01.",
-"<b>Dia 16/01 é pesado</b> (~620 cabeças): IATF, DG e D0 no mesmo dia. Reforçar a equipe e começar cedo. Se não der, passar o D0 das novilhas do pasto 6 para o DG de 15/02.",
-"<b>Contar:</b> quantas precocinhas novas entram e quantas paridas de nov/dez estão sem protocolo. Escrever nos espaços ____.",
+"<b>Implante de 7 ou 8 dias:</b> quem recebe o implante em 06/01 fica 8 dias e quem recebe em 07/01 fica 7 dias, para tirar todos juntos em 14/01 e inseminar juntos em 16/01. Confirmar com o Rafael.",
+"<b>Ficaram fora deste calendário</b> (estavam na versão anterior): D0 das novilhas do pasto 6 (220) e das paridas P28 (117) + paridas de nov/dez. Decidir o dia (pode ser junto em 16/01).",
+"<b>Contar:</b> quantas precocinhas novas entram. Escrever nos espaços ____.",
 "<b>Escala da equipe:</b> nos dias de manejo grande (D0, IATF e DG), combinar as folgas com antecedência.",
 ]
 for x in chk: st.append(p("☐ "+x,N)); st.append(Spacer(1,2))
