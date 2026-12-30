@@ -7,6 +7,7 @@ blend,outdir=args[0],args[1]; only_json=len(args)>2 and args[2]=="json"
 bpy.ops.wm.open_mainfile(filepath=blend)
 sc=bpy.context.scene
 FPS=24; N=864
+sc.render.resolution_x=540; sc.render.resolution_y=960; sc.render.resolution_percentage=100
 sc.render.fps=FPS; sc.frame_start=0; sc.frame_end=N-1
 cd=bpy.data.cameras.new("c"); cam=bpy.data.objects.new("cam",cd); sc.collection.objects.link(cam); sc.camera=cam; cd.lens=24
 # pontos-chave: (quadro, posição, alvo, vetor "para cima")
@@ -42,7 +43,7 @@ anch={}
 L=35.0; X0=-L/2; BW=7.0; D=15.0
 def bx(i): return X0+(i-1)*BW+BW/2
 pts={"oficina":(bx(1),0,4.8),"box1":(bx(2),0,2.6),"box2":(bx(3),0,2.2),"box3":(bx(4),0,1.6),"box4":(bx(5),0,1.6),
-     "m7a":(bx(2)-3.5,-D/2,0.2),"m7b":(bx(2)+3.5,-D/2,0.2),"m15a":(X0+L+0.6,-D/2,0.2),"m15b":(X0+L+0.6,D/2,0.2),
+     "m7a":(bx(2)-3.5,D/2+1.2,0.2),"m7b":(bx(2)+3.5,D/2+1.2,0.2),"m15a":(X0+L+2.2,-D/2,0.2),"m15b":(X0+L+2.2,D/2,0.2),
      "f1":(bx(2),-D/2+1.5,2.4),"f2":(bx(3),-D/2+2.5,2.0),"f3":(bx(4),-D/2+2.0,1.6),"f4":(bx(5),-D/2+2.0,1.6)}
 res=[]
 for f in range(N):
